@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<style>
+  label {
+    display: block;
+    margin-bottom: 5px; 
+  }
+
+  p {
+    margin-bottom: 15px;
+  }
+</style>
+<body>
+    <h1>Registration Form</h1>
+
+    <form id="registrationForm">
+        <p>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name">
+        </p>
+
+        <p> 
+            <label for="DoB">Date of Birth:</label>
+            <input type="date" id="DoB" name="DoB">
+        </p>
+
+        <p> 
+            <label>Gender:</label>
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </p>
+
+        <p>
+            <label for="religion">Religion</label><br>
+            <select id="religion" name="religion">
+                <option value="">-- Select Religion --</option>
+                <option value="Islam">Islam</option>
+                <option value="Kristen">Kristen</option>
+                <option value="Katolik">Katolik</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Buddha">Buddha</option>
+                <option value="Konghucu">Konghucu</option>
+                </select>
+        </p>
+
+        <p>
+            <label>How did you get information about SMK Telkom Malang?</label>
+            <div></div><input type="checkbox" class="program" value="Brochures"> Brochures</div>
+            <div><input type="checkbox" class="program" value="Newspaper"> Newspaper</div>
+            <div><input type="checkbox" class="program" value="Banner"> Banner</div>
+            <div><input type="checkbox" class="program" value="Website"> Website</div>
+            <div><input type="checkbox" class="program" value="Friend"> Friend</div>
+        </p>
+
+        <p>
+            <button type="submit">Submit</button>
+            <button type="reset">Cancel</button>
+        </p>
+</form> 
+
+<div id="message"></div>
+    <div id="summary"></div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Menghentikan pengiriman form (no reload)
+
+            const messageDiv = document.getElementById('message');
+            const summaryDiv = document.getElementById('summary');
+            
+            // Ambil data dari input
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('DoB').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const religion = document.getElementById('religion').value;
+            const checkboxes = document.querySelectorAll('input[class="program"]:checked');
+
+            // --- VALIDASI ---
+            let error = "";
+            if (!name) error = "Full Name cannot be empty";
+            else if (!dob) error = "Date of Birth must be selected";
+            else if (!gender) error = "Gender must be selected";
+            else if (!religion) error = "Religion must be selected";
+            else if (checkboxes.length === 0) error = "At least one checkbox must be selected";
+
+            if (error) {
+                // Tampilan jika form TIDAK valid
+                messageDiv.style.color = "red";
+                messageDiv.innerText = "Error: " + error;
+                summaryDiv.style.display = "none";
+            } else {
+                // Tampilan jika form VALID
+                messageDiv.style.color = "green";
+                messageDiv.innerText = "Registration Successful!";
+                
+                // Membuat list checkbox yang dipilih
+                let sources = "";
+                checkboxes.forEach((cb) => {
+                    sources += "- " + cb.value + "<br>";
+                });
+
+                // Tampilkan Summary
+                summaryDiv.innerHTML = `
+                    <h3>=== REGISTRATION DATA ===</h3>
+                    Full Name: ${name}<br>
+                    Date of Birth: ${dob}<br>
+                    Gender: ${gender.value}<br>
+                    Religion: ${religion}<br>
+                    Information Source:<br>
+                    ${sources}
+                `;
+                summaryDiv.style.display = "block";
+            }
+        });
+
+        // Logika tambahan untuk tombol Cancel agar summary juga hilang
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('message').innerText = "";
+            document.getElementById('summary').style.display = "none";
+        });
+    </script>
+    
+</body>
+</html>
